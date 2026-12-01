@@ -17,10 +17,10 @@ if($('h-title')){
  [['v1','grad','تربية'],['v2','book','تعليم'],['v3','trophy','تميز'],['v4','users','شراكة']].forEach(([i,n,t])=>$(i).innerHTML=ic(n)+t);
  $('steps').innerHTML=D.admission.map(s=>`<div class="step"><div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></div>`).join('');
 
- (function(){const T=D.ticker||{},it=(D.tickeritems||[]).filter(x=>x.t);if(T.on===false||!it.length)return;const sp={slow:90,normal:60,fast:38}[T.speed]||60;
+ (function(){const T=D.ticker||{},it=(D.tickeritems||[]).filter(x=>x.t);if(T.on===false||!it.length)return;const sp={vslow:140,slow:95,normal:60,fast:38,vfast:24}[T.speed]||60;
  const row=it.map(x=>`<a href="${esc(x.url||'#news')}">${esc(x.t)}</a>`).join('<i class="dot"></i>')+'<i class="dot"></i>';
  const el=document.createElement('div');el.className='tick';el.setAttribute('role','region');el.setAttribute('aria-label','شريط الأخبار');
- el.innerHTML=`<div class="wrap tk"><span class="tl">${ic('mega')} ${esc(T.label||'آخر الأخبار')}</span><div class="tm"><div class="tt" style="--d:${sp}s"><div class="tr">${row}</div><div class="tr" aria-hidden="true">${row}</div></div></div></div>`;
+ el.innerHTML=`<div class="wrap tk"><span class="tl">${ic('mega')} ${esc(T.label||'آخر الأخبار')}</span><div class="tm"><div class="tt" style="--d:${sp}s;animation-direction:${T.dir==='left'?'normal':'reverse'}"><div class="tr">${row}</div><div class="tr" aria-hidden="true">${row}</div></div></div></div>`;
  document.querySelector('header.top').appendChild(el);document.body.classList.add('hastick')})();
  $('schg').innerHTML=(D.schedules||[]).length?D.schedules.map(d=>`<figure class="sc" onclick="lbi.src='${esc(d.img)}';lb.classList.add('open')"><div class="im"><img src="${esc(d.img)}" alt="${esc(d.title)}" loading="lazy"></div><figcaption><b>${esc(d.title)}</b><small>${esc(d.note||'')}</small></figcaption></figure>`).join(''):'<p class="hint" style="text-align:center"><span class="tag">تُضاف الجداول من إدارة المدرسة</span></p>';
  const q=D.quality||{},ph=(t)=>`<span class="tag">${t}</span>`;
