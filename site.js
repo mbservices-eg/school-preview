@@ -11,7 +11,13 @@ const DEFAULT={
   {t:'تجهيز الأوراق',d:'شهادة إتمام المرحلة الإعدادية وصورة شهادة الميلاد وصور شخصية وصورة بطاقة ولي الأمر.'},
   {t:'التسليم بالمدرسة',d:'تسليم الملف في شؤون الطلاب في المواعيد المعلنة، واستلام إيصال التقديم.'},
   {t:'بدء الدراسة',d:'استلام الجدول ومعرفة الفصل، ويوم تعريفي للطلاب الجدد مع أولياء الأمور.'}],
- docs:[{title:'جدول الاختبار الشهري الثاني (نوفمبر) - العام الدراسي 2026/2027',note:'منشور على صفحة المدرسة · 25 نوفمبر 2026',url:'img/exam1.jpg'},{title:'جدول الاختبار الشهري الثاني - الصفوف الأخرى',note:'منشور على صفحة المدرسة · 25 نوفمبر 2026',url:'img/exam2.jpg'}],
+ docs:[],
+ schedules:[{title:'جدول الاختبار الشهري الثاني (نوفمبر)',note:'العام الدراسي 2026/2027 · منشور على صفحة المدرسة في 25 نوفمبر 2026',img:'img/exam1.jpg'},{title:'جدول الاختبار الشهري الثاني - الصورة الثانية',note:'العام الدراسي 2026/2027 · منشور على صفحة المدرسة في 25 نوفمبر 2026',img:'img/exam2.jpg'}],
+ ticker:{on:true,label:'آخر الأخبار',speed:'normal'},
+ tickeritems:[{t:'جدول الاختبار الشهري الثاني (نوفمبر) متاح الآن في قسم الجداول',url:'#schedules'},{t:'فعالية بالمدرسة تحت رعاية مدير مديرية التربية والتعليم بالقليوبية ومدير عام إدارة قها',url:'#news'},{t:'متابعة ميدانية وجولة تفقدية بمدارس إدارة قها التعليمية',url:'#news'}],
+ quality:{vision:'',mission:'',followup:''},
+ qstandards:[],
+ qdocs:[],
  activities:[
   {i:'ball',t:'أنشطة رياضية',d:'دوريات وبطولات بين الفصول وتنمية الروح الرياضية.'},
   {i:'mask',t:'مسرح وفنون',d:'عروض مسرحية ومعارض فنية واحتفالات المناسبات الوطنية.'},
@@ -37,11 +43,11 @@ function injectSprite(){if(document.getElementById('sprite'))return;document.bod
 function merge(d,v){if(!v)return d;const o=JSON.parse(JSON.stringify(d));for(const k in v){if(v[k]!=null){if(Array.isArray(v[k])||typeof v[k]!=='object')o[k]=v[k];else o[k]=Object.assign({},o[k],v[k])}}return o}
 async function loadData(){try{const r=await fetch(SB+'/rest/v1/app_data?key=eq.'+DKEY+'&select=value',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}});const j=await r.json();if(j[0]&&j[0].value)return merge(DEFAULT,j[0].value)}catch(e){}return JSON.parse(JSON.stringify(DEFAULT))}
 const shell=(active)=>`<header class="top"><div class="wrap nav"><a class="brand" href="index.html"><img src="crest.jpg" alt="شعار المدرسة"><div><b>مدرسة الرحاب الثانوية</b><small>المشتركة ببرشوم</small></div></a>
-<nav class="links"><a href="index.html#about">عن المدرسة</a><a href="index.html#admission">التقديم</a><a href="index.html#students">شؤون الطلاب</a><a href="index.html#activities">الأنشطة</a><a href="teachers.html" class="${active=='t'?'on':''}">هيئة التدريس</a><a href="index.html#news">الأخبار</a><a href="index.html#contact">تواصل معنا</a></nav>
+<nav class="links"><a href="index.html#about">عن المدرسة</a><a href="index.html#admission">التقديم</a><a href="index.html#schedules">الجداول</a><a href="index.html#quality">الجودة</a><a href="index.html#students">شؤون الطلاب</a><a href="index.html#activities">الأنشطة</a><a href="teachers.html" class="${active=='t'?'on':''}">هيئة التدريس</a><a href="index.html#news">الأخبار</a><a href="index.html#contact">تواصل معنا</a></nav>
 <button class="menu" aria-label="القائمة" onclick="document.getElementById('dr').classList.toggle('open')">${ic('menu')}</button></div></header>
-<div class="drawer" id="dr" onclick="this.classList.remove('open')"><a href="index.html#about">عن المدرسة</a><a href="index.html#admission">التقديم</a><a href="index.html#students">شؤون الطلاب</a><a href="index.html#activities">الأنشطة</a><a href="teachers.html">هيئة التدريس</a><a href="index.html#news">الأخبار</a><a href="index.html#contact">تواصل معنا</a><a href="${FB}" target="_blank" rel="noopener">صفحتنا على فيسبوك</a></div>`;
+<div class="drawer" id="dr" onclick="this.classList.remove('open')"><a href="index.html#about">عن المدرسة</a><a href="index.html#admission">التقديم</a><a href="index.html#schedules">الجداول</a><a href="index.html#quality">الجودة</a><a href="index.html#students">شؤون الطلاب</a><a href="index.html#activities">الأنشطة</a><a href="teachers.html">هيئة التدريس</a><a href="index.html#news">الأخبار</a><a href="index.html#contact">تواصل معنا</a><a href="${FB}" target="_blank" rel="noopener">صفحتنا على فيسبوك</a></div>`;
 const footer=(D)=>`<footer><div class="wrap"><div class="fg"><div><div class="fb-brand"><img src="crest.jpg" alt=""><div><b class="disp" style="font-size:21px">مدرسة الرحاب الثانوية المشتركة</b><small style="color:var(--gold2)">ببرشوم · تربية · تعليم · تميز</small></div></div><p style="margin-top:12px">مديرية التربية والتعليم بالقليوبية، إدارة قها التعليمية.</p></div>
-<div><h4>روابط</h4><a href="index.html#about">عن المدرسة</a><a href="index.html#admission">التقديم</a><a href="index.html#students">شؤون الطلاب</a></div>
+<div><h4>روابط</h4><a href="index.html#about">عن المدرسة</a><a href="index.html#admission">التقديم</a><a href="index.html#schedules">الجداول</a><a href="index.html#quality">الجودة</a><a href="index.html#students">شؤون الطلاب</a></div>
 <div><h4>المزيد</h4><a href="index.html#activities">الأنشطة</a><a href="teachers.html">هيئة التدريس</a><a href="index.html#news">الأخبار</a></div>
 <div><h4>تواصل</h4><a href="${esc(D.contact.fb||FB)}" target="_blank" rel="noopener">صفحة فيسبوك</a><a href="index.html#contact">العنوان والهاتف</a></div></div>
 <div class="copy">© 2026 مدرسة الرحاب الثانوية المشتركة ببرشوم · تصميم وتنفيذ: مركز MB للخدمات الإلكترونية</div></div></footer>
