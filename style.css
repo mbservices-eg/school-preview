@@ -206,3 +206,15 @@ section{scroll-margin-top:120px}
 .hero .chip b{font-size:17px}
 .hero .c1{right:-34px;left:auto;top:auto}.hero .c2{left:-34px;right:auto;top:auto}
 }
+/* mobile: sections side by side in header */
+@media(max-width:999px){
+.nav{flex-wrap:wrap;height:auto;gap:0 10px;padding-top:6px}
+.nav .brand{margin-bottom:2px}
+.menu{display:none}
+nav.links{display:flex;order:5;width:100%;margin:0;gap:4px;overflow-x:auto;white-space:nowrap;padding:4px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.links::-webkit-scrollbar{display:none}
+nav.links a{flex:none;font-size:14px;padding:5px 12px;border:1px solid rgba(236,208,133,.22)}
+body.hastick .hero{padding-top:240px}
+.hero{padding-top:200px}
+section{scroll-margin-top:170px}
+}
