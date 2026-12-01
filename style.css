@@ -167,3 +167,4 @@ footer a{display:block;padding:1px 0}footer a:hover{color:var(--gold2)}
 .demo{background:#fff4d6;color:#7a5600;text-align:center;padding:6px;font-size:14px}
 @media(min-width:900px){.ad .shellg{grid-template-columns:250px 1fr;align-items:start}.ad .tabs{flex-direction:column;overflow:visible;position:sticky;top:84px}.ad .tabs button{width:100%}.ad .pane{padding:30px 34px 40px}.ad .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}}
 .fld label.up{display:inline-flex;color:#fff;margin:0;font-size:14.5px}
+@media(max-width:759px){.c2{left:-4px;top:-26px}.c1{right:-4px;bottom:-30px}.hero{padding-bottom:70px}}
