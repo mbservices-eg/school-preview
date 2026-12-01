@@ -168,3 +168,24 @@ footer a{display:block;padding:1px 0}footer a:hover{color:var(--gold2)}
 @media(min-width:900px){.ad .shellg{grid-template-columns:250px 1fr;align-items:start}.ad .tabs{flex-direction:column;overflow:visible;position:sticky;top:84px}.ad .tabs button{width:100%}.ad .pane{padding:30px 34px 40px}.ad .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}}
 .fld label.up{display:inline-flex;color:#fff;margin:0;font-size:14.5px}
 @media(max-width:759px){.c2{left:-4px;top:-26px}.c1{right:-4px;bottom:-30px}.hero{padding-bottom:70px}}
+
+.tick{background:linear-gradient(90deg,#04122f,#0b2d6b);border-top:1px solid rgba(236,208,133,.2)}
+.tk{display:flex;align-items:center;gap:14px;height:40px}
+.tl{flex:none;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#2a1c00;font-weight:800;font-size:14px;padding:4px 14px;border-radius:30px}
+.tl svg{width:16px;height:16px}
+.tm{flex:1;overflow:hidden;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tt{display:flex;width:max-content;animation:tk var(--d,60s) linear infinite}
+.tt:hover{animation-play-state:paused}
+.tr{display:flex;align-items:center;flex:none;direction:rtl}
+.tr a{color:#eaf0ff;font-size:15px;white-space:nowrap;padding:0 4px}.tr a:hover{color:var(--gold2)}
+.tr .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);margin:0 22px;flex:none}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tt{animation:none}.tm{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.tr[aria-hidden]{display:none}}
+body.hastick .hero{padding-top:190px}
+section{scroll-margin-top:120px}
+.sch{display:grid;gap:22px}
+.sc{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 12px 36px rgba(6,26,67,.08);cursor:zoom-in;transition:.3s}
+.sc:hover{transform:translateY(-4px);border-color:var(--gold)}
+.sc .im{aspect-ratio:4/3;overflow:hidden;background:#eef1f8}.sc img{width:100%;height:100%;object-fit:cover;object-position:top}
+.sc figcaption{padding:16px 20px}.sc b{display:block;font-family:"El Messiri";font-size:20px;color:var(--navy2);line-height:1.5}.sc small{color:var(--mut)}
+@media(min-width:760px){.sch{grid-template-columns:1fr 1fr}}
