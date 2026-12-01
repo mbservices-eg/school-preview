@@ -221,7 +221,7 @@ section{scroll-margin-top:170px}
 @media(max-width:999px){.hero .grid>div:last-child{padding:16px 0 0 34px;margin-bottom:-6px}}
 @media(max-width:999px){
 .hero .grid{display:block}
-.hero .grid>div:last-child{position:absolute;top:-4px;left:2px;padding:0;margin:0;width:auto}
+.hero .grid>div:last-child{position:absolute;top:-4px;left:14px;padding:0;margin:0;width:auto}
 .hero .seal{width:70px}
 .hero .seal .ring,.hero .seal .ring2,.hero .seal .glow{display:none}
 .hero .seal img{box-shadow:0 8px 20px rgba(0,0,0,.5),0 0 0 3px rgba(198,146,47,.92);padding:3px;animation:none}
