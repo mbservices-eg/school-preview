@@ -218,4 +218,4 @@ body.hastick .hero{padding-top:240px}
 .hero{padding-top:200px}
 section{scroll-margin-top:170px}
 }
-@media(max-width:999px){.hero .grid>div:last-child{padding:16px 30px 0 0;margin-bottom:-6px}}
+@media(max-width:999px){.hero .grid>div:last-child{padding:16px 0 0 34px;margin-bottom:-6px}}
