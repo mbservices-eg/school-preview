@@ -1,0 +1,35 @@
+(async()=>{
+injectSprite();
+const D=await loadData();window.D=D;
+const $=id=>document.getElementById(id);
+$('shell').outerHTML=shell(document.getElementById('depts')?'t':'');
+$('foot').outerHTML=footer(D);
+const C=D.contact;
+if($('h-title')){
+ const t=D.hero.title;$('h-title').innerHTML=esc(t).replace('الرحاب','<span class="goldtxt">الرحاب</span>').replace('الثانوية','الثانوية<br>');
+ $('h-lead').textContent=D.hero.lead;$('h-year').textContent=D.hero.year;$('h-stage').textContent=D.hero.stage;
+ if(D.hero.image)$('heroimg').style.backgroundImage=`url(${D.hero.image})`;
+ $('h-fb').href=C.fb||FB;$('h-fb').innerHTML=ic('fb')+' صفحتنا على فيسبوك';
+ if(D.announcement.on&&D.announcement.text){$('alert').outerHTML=`<div class="alert" style="position:fixed;top:74px;right:0;left:0">${ic('mega')}${esc(D.announcement.text)}</div>`}
+ $('stats').innerHTML=D.stats.map(s=>`<div class="stat"><b class="${s.n?'':'ph'}">${esc(s.n||'—')}</b><span>${esc(s.l)}</span></div>`).join('');
+ const ap=$('a-photo');if(D.about.image){ap.style.backgroundImage=`linear-gradient(rgba(6,26,67,.1),rgba(6,26,67,.1)),url(${D.about.image})`;ap.innerHTML=''}else ap.innerHTML=`<img class="wm" src="crest.jpg" alt=""><b class="disp" style="font-size:24px">مدرسة الرحاب</b><small style="color:var(--gold2)">تربية · تعليم · تميز</small>`;
+ $('a-text').textContent=D.about.text;
+ [['v1','grad','تربية'],['v2','book','تعليم'],['v3','trophy','تميز'],['v4','users','شراكة']].forEach(([i,n,t])=>$(i).innerHTML=ic(n)+t);
+ $('steps').innerHTML=D.admission.map(s=>`<div class="step"><div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></div>`).join('');
+ $('docs').innerHTML=D.docs.length?D.docs.map(d=>`<a class="doc" href="${esc(d.url)}" target="_blank" rel="noopener"><div class="ic">${ic('doc')}</div><div><b>${esc(d.title)}</b><small>${esc(d.note||'')}</small></div><span class="go">${ic('download')}</span></a>`).join(''):['جدول الحصص','جدول الامتحانات','نتيجة الفصل الدراسي','نماذج وطلبات'].map((t,i)=>`<div class="doc"><div class="ic">${ic(['cal','cal','chart','doc'][i])}</div><div><b>${t}</b><small><span class="tag">يُضاف من إدارة المدرسة</span></small></div></div>`).join('');
+ $('acts').innerHTML=D.activities.map(a=>`<div class="card"><div class="ic">${ic(a.i||'star')}</div><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p></div>`).join('');
+ $('gal').innerHTML=D.gallery.length?D.gallery.map(g=>`<figure onclick="lbi.src='${esc(g.img)}';lb.classList.add('open')"><img src="${esc(g.img)}" alt="${esc(g.cap||'')}" loading="lazy">${g.cap?`<figcaption>${esc(g.cap)}</figcaption>`:''}</figure>`).join(''):Array(5).fill(0).map((_,i)=>`<figure>${ic('img')}<figcaption>${i?'':'صور المدرسة تُضاف من إدارة المدرسة'}</figcaption></figure>`).join('');
+ $('staffg').innerHTML=D.staff.map(p=>`<div class="person">${avatar(p.photo)}<b class="${p.name?'':'ph'}">${esc(p.name||'يُضاف الاسم')}</b><small>${esc(p.role)}</small></div>`).join('');
+ $('newsg').innerHTML=D.news.map(n=>`<article class="nw"><div class="im" ${n.img?`style="background-image:url(${esc(n.img)})"`:''}>${n.img?'':ic('mega')}${n.date?`<span class="dt">${esc(n.date)}</span>`:''}</div><div class="tx"><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>${n.sample?'<span class="tag">نموذج</span>':''}</div></article>`).join('');
+ $('pser').innerHTML=D.parents.services.map(s=>`<li>${ic('check')}<span>${esc(s)}</span></li>`).join('');$('pcou').textContent=D.parents.council;
+ const rows=[['pin','العنوان',C.address],['phone','الهاتف',C.phone],['clock','مواعيد العمل',C.hours],['mail','البريد الإلكتروني',C.email]].map(([i,t,v])=>`<div class="row"><div class="ic">${ic(i)}</div><div><b>${t}</b><span class="${v?'':'ph'}">${esc(v||'يُضاف من إدارة المدرسة')}</span></div></div>`).join('');
+ $('cinfo').innerHTML=rows+`<div class="row"><div class="ic">${ic('fb')}</div><div><b>صفحة المدرسة على فيسبوك</b><span>تابعنا لآخر الأخبار</span><br><a class="btn fb" style="margin-top:8px;padding:6px 20px;font-size:15px" href="${esc(C.fb||FB)}" target="_blank" rel="noopener">${ic('fb')} افتح الصفحة</a></div></div>`;
+ $('cmap').innerHTML=C.map?`<iframe src="${esc(C.map)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`:`${ic('pin')}<b class="disp" style="font-size:24px">موقع المدرسة على الخريطة</b><span style="color:#c6d4f1">تُضاف الخريطة من لوحة الإدارة</span>`;
+ $('cform').onsubmit=e=>{e.preventDefault();const n=C.whatsapp||C.phone;const m=`الاسم: ${fn.value}\nالموبايل: ${fp.value}\n${fm.value}`;if(n){location.href='https://wa.me/'+n.replace(/\D/g,'').replace(/^0/,'20')+'?text='+encodeURIComponent(m)}else alert('سيتم تفعيل الإرسال بعد إضافة رقم المدرسة')};
+}
+if($('depts')){
+ const T=D.teachers;const groups=SUBJECTS.slice();T.forEach(t=>{if(!groups.includes(t.subject))groups.push(t.subject)});
+ $('depts').innerHTML=groups.map(g=>{const L=T.filter(t=>t.subject===g);const cards=L.length?L:[{},{},{}];
+  return `<div class="dept"><h3>${ic(SUBJ_ICON[g]||'book')}${esc(g)}</h3><div class="tg">${cards.map(t=>`<div class="tc">${avatar(t.photo)}<b class="${t.name?'':'ph'}">${esc(t.name||'اسم المعلم / المعلمة')}</b><span class="tag g">${esc(g)}</span><p class="${t.line||t.name?'':'ph'}">${esc(t.line||(t.name?'':'سطر قصير عن المعلم'))}</p></div>`).join('')}</div></div>`}).join('');
+}
+})();
