@@ -13,13 +13,18 @@ function loginView(msg){
    if(j&&j.error==='locked')return loginView('تم إيقاف المحاولات مؤقتاً بعد عدة محاولات خاطئة. حاول بعد 15 دقيقة أو راجع إدارة المدرسة.');
    if(!j||j.error)return loginView('الكود أو كلمة السر غير صحيحة. راجع الورقة وحاول مرة أخرى.');
    resultView(j)}catch(e){loginView('تعذر الاتصال. تأكد من الإنترنت وحاول مرة أخرى.')}}}
-function resultView(j){
- const rows=(j.results||[]).filter(x=>x&&x.k);
+function resultView(j,tsel){
+ let T=j.results;if(Array.isArray(T))T={'النتيجة':T};else T=(T&&T.terms)||{};
+ const order=['الترم الأول','الترم الثاني'];const names=Object.keys(T).sort((a,b)=>{const ia=order.indexOf(a),ib=order.indexOf(b);return (ia<0?9:ia)-(ib<0?9:ib)});
+ const cur=tsel&&T[tsel]?tsel:names[names.length-1];
+ const rows=(T[cur]||[]).filter(x=>x&&x.k&&String(x.v).trim()!=='');
  const d=j.updated_at?new Date(j.updated_at).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}):'';
  box.innerHTML=`<div class="rs-card rs-res"><div class="rs-hd"><img src="crest.jpg" alt=""><div><small>نتيجة الطالب</small><h2>${E(j.name)}</h2>${[j.grade,j.track].filter(Boolean).map(v=>`<span class="rs-grade">${E(v)}</span>`).join(' ')}</div></div>
- ${rows.length?`<div class="rs-tbl">${rows.map(x=>`<div class="rs-row"><span>${E(x.k)}</span><b>${E(x.v)}</b></div>`).join('')}</div>`:'<p class="rs-sub">لم تُضف تفاصيل لهذه النتيجة بعد.</p>'}
+ ${names.length>1?`<div class="rs-terms">${names.map(n=>`<button class="${n===cur?'on':''}" data-t="${E(n)}">${E(n)}</button>`).join('')}</div>`:(cur&&cur!=='النتيجة'?`<div class="rs-terms"><button class="on">${E(cur)}</button></div>`:'')}
+ ${rows.length?`<div class="rs-tbl">${rows.map(x=>`<div class="rs-row"><span>${E(x.k)}</span><b>${E(x.v)}</b></div>`).join('')}</div>`:'<p class="rs-sub">لا توجد نتيجة منشورة لهذا الترم بعد.</p>'}
  ${d?`<p class="rs-note">آخر تحديث: ${d}</p>`:''}
  <div class="rs-act"><button class="btn gold" onclick="window.print()">طباعة</button><button class="btn line" id="lo">تسجيل خروج</button></div></div>`;
- document.getElementById('lo').onclick=()=>loginView();window.scrollTo(0,0)}
+ box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>resultView(j,b.dataset.t));
+ document.getElementById('lo').onclick=()=>loginView();if(!tsel)window.scrollTo(0,0)}
 loginView();
 })();
