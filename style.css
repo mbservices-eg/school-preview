@@ -249,3 +249,4 @@ section{scroll-margin-top:170px}
 .rs-act{display:grid;gap:10px;margin-top:8px}
 @media print{header.top,.pg,#foot,.rs-act,footer{display:none!important}body{background:#fff}.rs-card{box-shadow:none;border:0}}
 .rs-row b{unicode-bidi:plaintext}
+.rs-terms{display:flex;gap:8px;margin:4px 0 6px}.rs-terms button{flex:1;font:700 15px "IBM Plex Sans Arabic";padding:10px;border-radius:30px;border:1.5px solid var(--line);background:#fff;color:var(--navy2);cursor:pointer}.rs-terms button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));border-color:var(--gold);color:#2a1c00}
