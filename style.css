@@ -227,3 +227,24 @@ section{scroll-margin-top:170px}
 .hero .seal img{box-shadow:0 8px 20px rgba(0,0,0,.5),0 0 0 3px rgba(198,146,47,.92);padding:3px;animation:none}
 .hero .eyebrow{display:inline-block;max-width:calc(100% - 92px);line-height:1.7;border-radius:18px}
 }
+
+/* student results */
+.rs-box{max-width:560px;margin:0 auto}
+.rs-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px 22px;box-shadow:var(--sh)}
+.rs-ic{width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:grid;place-items:center;color:#2a1c00;margin:0 auto 12px}.rs-ic .svg,.rs-ic svg{width:30px;height:30px}
+.rs-card h2{font-size:28px;color:var(--navy2);text-align:center;line-height:1.5}
+.rs-sub{color:var(--mut);text-align:center;margin:6px 0 18px}
+.rs-card label{display:block;font-weight:700;color:var(--navy2);margin:12px 0 5px}
+.rs-card input{width:100%;font:600 20px "IBM Plex Sans Arabic";letter-spacing:2px;padding:13px 16px;border-radius:14px;border:1.5px solid #d9d4c4;background:#fcfbf7;text-align:left}
+.rs-card input:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(198,146,47,.18)}
+.rs-card .btn{width:100%;justify-content:center;margin-top:16px}
+.rs-err{color:#a4302b;font-weight:600;margin-top:12px;min-height:4px;text-align:center}
+.rs-note{color:var(--mut);font-size:13.5px;text-align:center;margin-top:14px}
+.rs-hd{display:flex;gap:14px;align-items:center;border-bottom:2px solid var(--line);padding-bottom:16px;margin-bottom:12px}
+.rs-hd img{width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 3px var(--gold)}
+.rs-hd small{color:var(--gold);font-weight:700}.rs-hd h2{text-align:right;font-size:24px}
+.rs-grade{display:inline-block;background:#f6ecd2;color:#7a5600;border-radius:20px;padding:0 12px;font-size:14px;font-weight:600}
+.rs-row{display:flex;justify-content:space-between;gap:12px;padding:12px 4px;border-bottom:1px dashed var(--line)}
+.rs-row span{color:var(--mut)}.rs-row b{color:var(--navy2);font-family:"El Messiri";font-size:20px;text-align:left}
+.rs-act{display:grid;gap:10px;margin-top:8px}
+@media print{header.top,.pg,#foot,.rs-act,footer{display:none!important}body{background:#fff}.rs-card{box-shadow:none;border:0}}
