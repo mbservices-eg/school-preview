@@ -2,7 +2,7 @@
 const box=document.getElementById('rs');if(!box)return;
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const AD='٠١٢٣٤٥٦٧٨٩',PD='۰۱۲۳۴۵۶۷۸۹';
-const base=s=>String(s==null?'':s).replace(/[٠-٩۰-۹]/g,c=>{let i=AD.indexOf(c);if(i<0)i=PD.indexOf(c);return i}).replace(/[\s\u200b-\u200f\u202a-\u202e\ufeff]+/g,'').replace(/[＀-｟]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).toUpperCase();
+const base=s=>String(s==null?'':s).replace(/[٠-٩۰-۹]/g,c=>{let i=AD.indexOf(c);if(i<0)i=PD.indexOf(c);return i}).replace(/[\s\u0640\u200b-\u200f\u202a-\u202e\ufeff]+/g,'').replace(/[＀-｟]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).toUpperCase();
 const normCode=s=>{s=base(s).replace(/[^A-Z0-9]/g,'');let m=s.match(/^R?H?(.*)$/);let d=(m?m[1]:s).replace(/O/g,'0').replace(/[IL]/g,'1');return /^\d+$/.test(d)?'RH'+d:s};
 function loginView(msg){
  box.innerHTML=`<form class="rs-card" id="rf" autocomplete="off"><div class="rs-ic">${ic('chart')}</div><h2>تسجيل دخول الطالب</h2><p class="rs-sub">اكتب الكود وكلمة السر كما هما في الورقة المسلّمة لك.</p>
