@@ -23,6 +23,7 @@ function resultView(j,tsel){
  const rows=(T[cur]||[]).filter(x=>x&&x.k&&String(x.v).trim()!=='');
  const d=j.updated_at?new Date(j.updated_at).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}):'';
  box.innerHTML=`<div class="rs-card rs-res"><div class="rs-hd"><img src="crest.jpg" alt=""><div><small>نتيجة الطالب</small><h2>${E(j.name)}</h2>${[j.grade,j.track].filter(Boolean).map(v=>`<span class="rs-grade">${E(v)}</span>`).join(' ')}</div></div>
+ <p class="rs-disc">هذه النتيجة استرشادية وليست رسمية. النتيجة الرسمية تُستلم من المدرسة.</p>
  ${names.length>1?`<div class="rs-terms">${names.map(n=>`<button class="${n===cur?'on':''}" data-t="${E(n)}">${E(n)}</button>`).join('')}</div>`:(cur&&cur!=='النتيجة'?`<div class="rs-terms"><button class="on">${E(cur)}</button></div>`:'')}
  ${rows.length?`<div class="rs-tbl">${rows.map(x=>`<div class="rs-row"><span>${E(x.k)}</span><b>${E(x.v)}</b></div>`).join('')}</div>`:'<p class="rs-sub">لا توجد نتيجة منشورة لهذا الترم بعد.</p>'}
  ${d?`<p class="rs-note">آخر تحديث: ${d}</p>`:''}
