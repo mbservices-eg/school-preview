@@ -248,3 +248,4 @@ section{scroll-margin-top:170px}
 .rs-row span{color:var(--mut)}.rs-row b{color:var(--navy2);font-family:"El Messiri";font-size:20px;text-align:left}
 .rs-act{display:grid;gap:10px;margin-top:8px}
 @media print{header.top,.pg,#foot,.rs-act,footer{display:none!important}body{background:#fff}.rs-card{box-shadow:none;border:0}}
+.rs-row b{unicode-bidi:plaintext}
