@@ -1,6 +1,9 @@
 (()=>{
 const box=document.getElementById('rs');if(!box)return;
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const AD='٠١٢٣٤٥٦٧٨٩',PD='۰۱۲۳۴۵۶۷۸۹';
+const base=s=>String(s==null?'':s).replace(/[٠-٩۰-۹]/g,c=>{let i=AD.indexOf(c);if(i<0)i=PD.indexOf(c);return i}).replace(/[\s\u200b-\u200f\u202a-\u202e\ufeff]+/g,'').replace(/[＀-｟]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).toUpperCase();
+const normCode=s=>{s=base(s).replace(/[^A-Z0-9]/g,'');let m=s.match(/^R?H?(.*)$/);let d=(m?m[1]:s).replace(/O/g,'0').replace(/[IL]/g,'1');return /^\d+$/.test(d)?'RH'+d:s};
 function loginView(msg){
  box.innerHTML=`<form class="rs-card" id="rf" autocomplete="off"><div class="rs-ic">${ic('chart')}</div><h2>تسجيل دخول الطالب</h2><p class="rs-sub">اكتب الكود وكلمة السر كما هما في الورقة المسلّمة لك.</p>
  <label>كود الطالب</label><input id="rc" inputmode="latin" autocapitalize="characters" autocomplete="off" dir="ltr" placeholder="RH12345" required>
@@ -8,10 +11,10 @@ function loginView(msg){
  <div class="rs-err" id="re">${msg||''}</div><button class="btn gold" id="rb" type="submit">عرض النتيجة</button>
  <p class="rs-note">لا تعطِ الكود وكلمة السر لأحد. كل طالب يرى نتيجته فقط.</p></form>`;
  document.getElementById('rf').onsubmit=async ev=>{ev.preventDefault();const b=document.getElementById('rb');b.disabled=true;b.textContent='جاري التحقق...';
-  try{const r=await fetch(SB+'/rest/v1/rpc/student_login',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:document.getElementById('rc').value,p_pass:document.getElementById('rp').value})});
+  try{const r=await fetch(SB+'/rest/v1/rpc/student_login',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:normCode(document.getElementById('rc').value),p_pass:base(document.getElementById('rp').value)})});
    if(!r.ok)throw 0;const j=await r.json();
    if(j&&j.error==='locked')return loginView('تم إيقاف المحاولات مؤقتاً بعد عدة محاولات خاطئة. حاول بعد 15 دقيقة أو راجع إدارة المدرسة.');
-   if(!j||j.error)return loginView('الكود أو كلمة السر غير صحيحة. راجع الورقة وحاول مرة أخرى.');
+   if(!j||j.error)return loginView('الكود أو كلمة السر غير صحيحة. اكتب الكود بالأرقام (مثل RH12345) وكلمة السر كما في الورقة، وتأكد أن لوحة المفاتيح إنجليزية.');
    resultView(j)}catch(e){loginView('تعذر الاتصال. تأكد من الإنترنت وحاول مرة أخرى.')}}}
 function resultView(j,tsel){
  let T=j.results;if(Array.isArray(T))T={'النتيجة':T};else T=(T&&T.terms)||{};
