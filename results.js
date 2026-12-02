@@ -1,0 +1,25 @@
+(()=>{
+const box=document.getElementById('rs');if(!box)return;
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function loginView(msg){
+ box.innerHTML=`<form class="rs-card" id="rf" autocomplete="off"><div class="rs-ic">${ic('chart')}</div><h2>تسجيل دخول الطالب</h2><p class="rs-sub">اكتب الكود وكلمة السر كما هما في الورقة المسلّمة لك.</p>
+ <label>كود الطالب</label><input id="rc" inputmode="latin" autocapitalize="characters" autocomplete="off" dir="ltr" placeholder="RH12345" required>
+ <label>كلمة السر</label><input id="rp" type="password" autocapitalize="characters" autocomplete="off" dir="ltr" placeholder="••••••" required>
+ <div class="rs-err" id="re">${msg||''}</div><button class="btn gold" id="rb" type="submit">عرض النتيجة</button>
+ <p class="rs-note">لا تعطِ الكود وكلمة السر لأحد. كل طالب يرى نتيجته فقط.</p></form>`;
+ document.getElementById('rf').onsubmit=async ev=>{ev.preventDefault();const b=document.getElementById('rb');b.disabled=true;b.textContent='جاري التحقق...';
+  try{const r=await fetch(SB+'/rest/v1/rpc/student_login',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:document.getElementById('rc').value,p_pass:document.getElementById('rp').value})});
+   if(!r.ok)throw 0;const j=await r.json();
+   if(j&&j.error==='locked')return loginView('تم إيقاف المحاولات مؤقتاً بعد عدة محاولات خاطئة. حاول بعد 15 دقيقة أو راجع إدارة المدرسة.');
+   if(!j||j.error)return loginView('الكود أو كلمة السر غير صحيحة. راجع الورقة وحاول مرة أخرى.');
+   resultView(j)}catch(e){loginView('تعذر الاتصال. تأكد من الإنترنت وحاول مرة أخرى.')}}}
+function resultView(j){
+ const rows=(j.results||[]).filter(x=>x&&x.k);
+ const d=j.updated_at?new Date(j.updated_at).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}):'';
+ box.innerHTML=`<div class="rs-card rs-res"><div class="rs-hd"><img src="crest.jpg" alt=""><div><small>نتيجة الطالب</small><h2>${E(j.name)}</h2>${j.grade?`<span class="rs-grade">${E(j.grade)}</span>`:''}</div></div>
+ ${rows.length?`<div class="rs-tbl">${rows.map(x=>`<div class="rs-row"><span>${E(x.k)}</span><b>${E(x.v)}</b></div>`).join('')}</div>`:'<p class="rs-sub">لم تُضف تفاصيل لهذه النتيجة بعد.</p>'}
+ ${d?`<p class="rs-note">آخر تحديث: ${d}</p>`:''}
+ <div class="rs-act"><button class="btn gold" onclick="window.print()">طباعة</button><button class="btn line" id="lo">تسجيل خروج</button></div></div>`;
+ document.getElementById('lo').onclick=()=>loginView();window.scrollTo(0,0)}
+loginView();
+})();
