@@ -16,7 +16,7 @@ function loginView(msg){
 function resultView(j){
  const rows=(j.results||[]).filter(x=>x&&x.k);
  const d=j.updated_at?new Date(j.updated_at).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}):'';
- box.innerHTML=`<div class="rs-card rs-res"><div class="rs-hd"><img src="crest.jpg" alt=""><div><small>نتيجة الطالب</small><h2>${E(j.name)}</h2>${j.grade?`<span class="rs-grade">${E(j.grade)}</span>`:''}</div></div>
+ box.innerHTML=`<div class="rs-card rs-res"><div class="rs-hd"><img src="crest.jpg" alt=""><div><small>نتيجة الطالب</small><h2>${E(j.name)}</h2>${[j.grade,j.track].filter(Boolean).map(v=>`<span class="rs-grade">${E(v)}</span>`).join(' ')}</div></div>
  ${rows.length?`<div class="rs-tbl">${rows.map(x=>`<div class="rs-row"><span>${E(x.k)}</span><b>${E(x.v)}</b></div>`).join('')}</div>`:'<p class="rs-sub">لم تُضف تفاصيل لهذه النتيجة بعد.</p>'}
  ${d?`<p class="rs-note">آخر تحديث: ${d}</p>`:''}
  <div class="rs-act"><button class="btn gold" onclick="window.print()">طباعة</button><button class="btn line" id="lo">تسجيل خروج</button></div></div>`;
